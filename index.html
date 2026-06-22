@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal finance dashboard to track recurring SaaS and streaming subscriptions, monitor renewal dates, and manage monthly cash-flow burn rate.">
+  <title>SubTrackr — Subscription Tracker & Renewal Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ========== HEADER ========== -->
+    <header class="app-header" id="app-header">
+      <h1>💳 SubTrackr</h1>
+      <p>Track your subscriptions. Control your burn.</p>
+    </header>
+
+    <!-- ========== ENTRY FORM ========== -->
+    <section class="form-section" id="form-section">
+      <div class="section-title">
+        <span class="icon">＋</span> Add New Subscription
+      </div>
+      <form class="entry-form glass-panel" id="subscription-form" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-service-name">Service Name</label>
+            <input type="text" id="input-service-name" placeholder="e.g. Netflix, AWS" required>
+          </div>
+          <div class="form-group">
+            <label for="input-cost">Cost</label>
+            <input type="number" id="input-cost" placeholder="0.00" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="select-billing-cycle">Billing Cycle</label>
+            <select id="select-billing-cycle" required>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="input-renewal-date">Next Renewal Date</label>
+            <input type="date" id="input-renewal-date" required>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top: 1rem;">
+          <button type="submit" class="btn-add" id="btn-add-subscription">
+            <span>＋</span> Add Subscription
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== METRICS ROW ========== -->
+    <section class="metrics-row" id="metrics-row">
+      <div class="metric-card glass-panel metric-card--burn" id="metric-burn">
+        <div class="metric-label">
+          <span class="dot"></span>
+          Total Monthly Burn Rate
+        </div>
+        <div class="metric-value" id="metric-burn-value">
+          <span class="currency">$</span><span id="burn-amount">0.00</span>
+        </div>
+        <div class="metric-sub" id="metric-burn-sub">From 0 active subscriptions</div>
+      </div>
+
+      <div class="metric-card glass-panel metric-card--alert" id="metric-alert">
+        <div class="metric-label">
+          <span class="dot"></span>
+          Upcoming Renewals (7 days)
+        </div>
+        <div class="metric-value" id="metric-alert-value">
+          <span id="alert-count">0</span>
+        </div>
+        <div class="metric-sub" id="metric-alert-sub">No upcoming renewals</div>
+      </div>
+    </section>
+
+    <!-- ========== SUBSCRIPTION TABLE ========== -->
+    <section class="table-section" id="table-section">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="icon">📋</span> Active Subscriptions
+        </div>
+        <div class="sub-count" id="sub-count">0 subscriptions</div>
+      </div>
+
+      <div class="glass-panel table-wrapper" id="table-wrapper">
+        <table class="sub-table" id="subscription-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Cost</th>
+              <th>Cycle</th>
+              <th>Next Renewal</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="subscription-tbody">
+            <!-- Rows rendered by JS -->
+          </tbody>
+        </table>
+
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-icon">📭</div>
+          <p>No subscriptions yet. Add one above to get started!</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
